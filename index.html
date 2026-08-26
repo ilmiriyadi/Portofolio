@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="M. Riyadi Ilmi — Full-Stack Developer, AI & Edge Computer Vision Systems, Backend Architecture." />
+  <meta name="theme-color" content="#f8fafc" />
+  <title>M. Riyadi Ilmi | AI, IoT & Backend Engineer</title>
+  
+  <!-- Modern Geometric & Serif Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            signature: ['"Alex Brush"', 'cursive'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Style Rules -->
+  <link rel="stylesheet" href="src/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen relative slate-grid overflow-x-hidden selection:bg-blue-100 selection:text-blue-900">
+  
+  <!-- Preloader Screen (Signature "hello" Intro) -->
+  <div id="preloader" class="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-slate-50 transition-opacity duration-700">
+    <div class="relative flex flex-col items-center justify-center w-full max-w-[340px] sm:max-w-[420px] px-6">
+      <svg class="text-slate-900 h-16 sm:h-20 md:h-24 w-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 200" fill="none" stroke="currentColor" stroke-width="14">
+        <title>hello</title>
+        <path class="preloader-path" d="M8.69214 166.553C36.2393 151.239 61.3409 131.548 89.8191 98.0295C109.203 75.1488 119.625 49.0228 120.122 31.0026C120.37 17.6036 113.836 7.43883 101.759 7.43883C88.3598 7.43883 79.9231 17.6036 74.7122 40.9363C69.005 66.5793 64.7866 96.0036 54.1166 190.356" stroke-linecap="round"></path>
+        <path class="preloader-path" d="M55.1624 181.135C60.6251 133.114 81.4118 98.0479 107.963 98.0479C123.844 98.0479 133.937 110.703 131.071 128.817C129.457 139.487 127.587 150.405 125.408 163.06C122.869 178.941 130.128 191.348 152.122 191.348C184.197 191.348 219.189 173.523 237.097 145.915C243.198 136.509 245.68 128.073 245.928 119.884C246.176 104.996 237.739 93.8296 222.851 93.8296C203.992 93.8296 189.6 115.17 189.6 142.465C189.6 171.745 205.481 192.341 239.208 192.341C285.066 192.341 335.86 137.292 359.199 75.8585C365.788 58.513 368.26 42.4065 368.26 31.1512C368.26 17.8057 364.042 7.55823 352.131 7.55823C340.469 7.55823 332.777 16.6141 325.829 30.9129C317.688 47.4967 311.667 71.4162 309.203 98.4549C303 166.301 316.896 191.348 349.936 191.348C390 191.348 434.542 135.534 457.286 75.6686C463.803 58.513 466.275 42.4065 466.275 31.1512C466.275 17.8057 462.057 7.55823 450.146 7.55823C438.484 7.55823 430.792 16.6141 423.844 30.9129C415.703 47.4967 409.682 71.4162 407.218 98.4549C401.015 166.301 414.911 191.348 444.416 191.348C473.874 191.348 489.877 165.67 499.471 138.402C508.955 111.447 520.618 94.8221 544.935 94.8221C565.035 94.8221 580.916 109.71 580.916 137.75C580.916 168.768 560.792 192.093 535.362 192.341C512.984 192.589 498.285 174.475 499.774 147.179C501.511 116.907 519.873 94.8221 543.943 94.8221C557.839 94.8221 569.51 100.999 578.682 107.725C603.549 125.866 622.709 114.656 630.047 96.7186" stroke-linecap="round"></path>
+      </svg>
+      <div class="mt-6 flex items-center gap-2 text-xs font-mono text-slate-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-ping"></span>
+        <span>INITIALIZING INTERACTION MATRIX...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Cursor Radial Glow -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Floating Sticky "AVAILABLE FOR OPPORTUNITY" Vertical Badge (Left Side) -->
+  <div class="fixed left-0 top-1/2 z-50 hidden lg:flex items-center -translate-y-1/2 group/avail">
+    <div class="bg-white/95 text-slate-900 py-8 px-3.5 text-[9px] font-black uppercase tracking-[0.4em] shadow-xl rounded-r-2xl border-r border-y border-slate-200 backdrop-blur-md cursor-pointer hover:bg-slate-900 hover:text-white transition-all duration-300">
+      <span class="[writing-mode:vertical-rl] rotate-180 flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block mb-1 animate-pulse"></span>
+        <span data-i18n="nav.availableBadge">AVAILABLE FOR COLLABORATION</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex items-center justify-between p-2.5 px-4 sm:px-6 rounded-2xl bg-white/90 border border-slate-200/90 shadow-sm backdrop-blur-md">
+      <!-- Identity -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white font-mono font-black text-xs flex items-center justify-center shadow-sm group-hover:bg-blue-600 transition-colors">
+          RI
+        </div>
+        <div>
+          <div class="text-xs font-bold text-slate-900 font-display flex items-center gap-1.5">
+            M. Riyadi Ilmi
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          <div class="text-[10px] font-mono text-slate-500 leading-none" data-i18n="nav.roleSubtitle">AI • IoT • Backend Engineer</div>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1 text-xs font-mono text-slate-600 font-medium">
+        <a href="#about" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors" data-i18n="nav.about">About</a>
+        <a href="#projects" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors" data-i18n="nav.projects">Selected Work</a>
+        <a href="#achievements" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors" data-i18n="nav.achievements">Achievements</a>
+        <a href="#capabilities" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors" data-i18n="nav.capabilities">Capabilities</a>
+        <a href="#trajectory" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors" data-i18n="nav.trajectory">Experience</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition-colors" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <!-- Right Actions: Language Switcher + Socials -->
+      <div class="flex items-center gap-2">
+        <!-- Language Switcher Toggle Button (EN / ID) -->
+        <button 
+          id="lang-toggle-btn" 
+          class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+          title="Switch Language / Ubah Bahasa"
+        >
+          <span class="text-[11px] font-bold font-mono text-blue-700 font-black">EN</span>
+          <span class="text-[10px] text-slate-300">/</span>
+          <span class="text-[11px] font-bold font-mono text-slate-400">ID</span>
+        </button>
+
+        <a href="https://github.com/ilmiriyadi" target="_blank" rel="noreferrer" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" title="GitHub Profile">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </a>
+
+        <a href="https://www.linkedin.com/in/riyadi-ilmi/" target="_blank" rel="noreferrer" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-semibold transition-all shadow-sm">
+          <span>LinkedIn</span>
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Viewport -->
+  <main id="top" class="pt-28 sm:pt-36 max-w-6xl mx-auto px-4 sm:px-6 space-y-24 sm:space-y-32">
+
+    <!-- GIANT KINETIC HERO TYPOGRAPHY SECTION (Arfazrll Inspired) -->
+    <section class="min-h-[80vh] flex flex-col justify-center relative pt-8 pb-12">
+      
+      <!-- Top Thesis Micro Intro -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6 mb-8 text-xs font-mono text-slate-500">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-slate-800 font-semibold uppercase tracking-wider">M. RIYADI ILMI</span>
+          <span class="text-slate-400">•</span>
+          <span>BANJARMASIN, ID — 2026</span>
+        </div>
+        <div class="text-slate-600 font-medium" data-i18n="hero.thesis">
+          BRIDGING MACHINE LEARNING, PHYSICAL HARDWARE &amp; SCALABLE BACKENDS
+        </div>
+      </div>
+
+      <!-- Kinetic Giant Headlines with Micro Social Accents -->
+      <div class="space-y-2 sm:space-y-4 select-none">
+        
+        <!-- Line 1: AI & DATA -->
+        <div class="flex flex-col md:flex-row md:items-center gap-4 sm:gap-8">
+          <p class="text-[11px] md:text-xs text-slate-500 uppercase tracking-[0.2em] max-w-[200px] leading-relaxed font-mono" data-i18n="hero.introLine">
+            HI, I'M RIYADI. I ARCHITECT SYSTEMS POWERED BY MACHINE INTELLIGENCE.
+          </p>
+          <div class="relative flex-1">
+            <h1 class="text-[clamp(3.2rem,11vw,10.5rem)] font-black leading-[0.85] tracking-tighter text-slate-900 font-sans hover:text-blue-600 transition-colors duration-500">
+              AI &amp; DATA
+            </h1>
+            <a href="https://github.com/ilmiriyadi" target="_blank" class="absolute -top-3 right-4 text-slate-400 hover:text-slate-900 transition-colors hidden sm:block" title="GitHub @ilmiriyadi">
+              <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Line 2: BACKEND / IOT DEV with Interactive Icons -->
+        <div class="flex items-center gap-4 sm:gap-6 relative">
+          <div class="relative">
+            <h1 class="text-[clamp(3.2rem,11vw,10.5rem)] font-black leading-[0.85] tracking-tighter text-slate-900 font-sans flex items-center hover:text-blue-600 transition-colors duration-500">
+              <span>BACK</span>
+              <!-- Lightning Bolt Pulse Icon -->
+              <span class="inline-flex items-center justify-center mx-[0.05em] text-blue-600 hover:scale-125 transition-transform cursor-pointer" title="Edge Performance & Real-time Sync">
+                <svg class="w-[0.75em] h-[0.75em]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </span>
+              <span>END</span>
+            </h1>
+            <a href="https://www.linkedin.com/in/riyadi-ilmi/" target="_blank" class="absolute -top-4 left-6 text-slate-400 hover:text-blue-600 transition-colors hidden sm:block" title="LinkedIn Profile">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Line 3: IOT & AI ENGINEER -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <h1 class="text-[clamp(3.2rem,11vw,10.5rem)] font-black leading-[0.85] tracking-tighter text-slate-900 font-sans flex items-center hover:text-blue-600 transition-colors duration-500">
+            <span>IOT &amp; AI</span>
+            <!-- Embedded Sensor Hardware Icon -->
+            <span class="inline-flex items-center justify-center mx-[0.05em] text-amber-600 hover:rotate-45 transition-transform cursor-pointer" title="Raspberry Pi & Embedded Hardware">
+              <svg class="w-[0.75em] h-[0.75em]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
+            </span>
+            <span>ENG</span>
+          </h1>
+          <p class="text-[11px] md:text-xs text-slate-500 uppercase tracking-widest max-w-[220px] font-mono leading-relaxed" data-i18n="hero.openToRoles">
+            OPEN TO HIGH-IMPACT ROLES IN FULL-STACK, EMBEDDED COMPUTER VISION &amp; AI AGENTS.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Action Strip & View Resume Expanding Button -->
+      <div class="mt-12 sm:mt-16 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3 text-xs font-mono text-slate-600">
+          <span class="px-2.5 py-1 rounded bg-blue-50 border border-blue-200 text-blue-700 font-semibold">
+            POLITEKNIK NEGERI BANJARMASIN
+          </span>
+          <span>GPA 3.83 • TOEIC 920</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="#projects" class="px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-bold transition-all shadow-sm flex items-center gap-2">
+            <span data-i18n="hero.exploreCases">Explore 5 Case Studies</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+          </a>
+
+          <!-- Morphing Pill Button (Reference: Arfazrll Style) -->
+          <a href="#contact" class="group flex items-center">
+            <div class="relative flex items-center bg-slate-900 hover:bg-slate-800 h-11 w-11 group-hover:w-40 rounded-full transition-all duration-500 ease-[0.23,1,0.32,1] overflow-hidden shadow-md">
+              <span class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 group-hover:delay-150 text-[10px] font-mono font-bold uppercase tracking-wider text-white pl-4 pr-10" data-i18n="hero.contactBtn">
+                Contact Me
+              </span>
+              <div class="absolute right-0 flex items-center justify-center w-11 h-11 text-white group-hover:rotate-45 transition-transform duration-500">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DUAL INFINITE MARQUEE TICKERS (Tech Stack & Roles) -->
+    <section class="py-4 space-y-3 overflow-hidden -mx-4 sm:-mx-6 border-y border-slate-200 bg-white/70">
+      <div class="overflow-hidden whitespace-nowrap">
+        <div class="animate-marquee-left flex items-center gap-8 font-mono text-xs text-slate-700 font-bold uppercase tracking-widest">
+          <span>Next.js 15</span><span>•</span>
+          <span>Python 3.11</span><span>•</span>
+          <span>YOLOv11 Instance Segmentation</span><span>•</span>
+          <span>PostgreSQL &amp; Prisma</span><span>•</span>
+          <span>Raspberry Pi &amp; Edge Hardware</span><span>•</span>
+          <span>Human.js WebGL Tensors</span><span>•</span>
+          <span>Cloudflare Workers &amp; D1</span><span>•</span>
+          <span>Laravel Spatial Engine</span><span>•</span>
+          <span>TypeScript &amp; Zod</span><span>•</span>
+          <span>Next.js 15</span><span>•</span>
+          <span>Python 3.11</span><span>•</span>
+          <span>YOLOv11 Instance Segmentation</span><span>•</span>
+          <span>PostgreSQL &amp; Prisma</span><span>•</span>
+          <span>Raspberry Pi &amp; Edge Hardware</span><span>•</span>
+        </div>
+      </div>
+
+      <div class="overflow-hidden whitespace-nowrap">
+        <div class="animate-marquee-right flex items-center gap-8 font-mono text-[11px] text-slate-500 font-medium uppercase tracking-widest">
+          <span>AI &amp; Computer Vision Engineer</span><span>—</span>
+          <span>Full-Stack Web Developer</span><span>—</span>
+          <span>Embedded IoT Hardware Developer</span><span>—</span>
+          <span>Cyber Security Certified (BNSP)</span><span>—</span>
+          <span>Autonomous Agent Architect</span><span>—</span>
+          <span>AI &amp; Computer Vision Engineer</span><span>—</span>
+          <span>Full-Stack Web Developer</span><span>—</span>
+          <span>Embedded IoT Hardware Developer</span><span>—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & CORE PHILOSOPHY SECTION (Editorial & Personal Narrative) -->
+    <section id="about" class="space-y-12">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-blue-700 font-bold mb-1" data-i18n="about.badge">
+            01 / IDENTITY &amp; CORE FOCUS
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 font-display tracking-tight" data-i18n="about.title">
+            Where Machine Learning meets Physical Consequence.
+          </h2>
+        </div>
+        <div class="text-xs font-mono text-slate-500 font-medium" data-i18n="about.subtitle">
+          Politeknik Negeri Banjarmasin • Informatics Eng.
+        </div>
+      </div>
+
+      <!-- Narrative & 3 Focus Pillars -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Personal Story & Coding Thesis -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
+            <p data-i18n="about.p1" data-i18n-html="true">
+              I build software that bridges computational intelligence with real-world operations — from <strong class="text-slate-900 font-semibold">portable embedded AI sensors in agricultural fields</strong> to <strong class="text-slate-900 font-semibold">high-security legislative correspondence platforms</strong> and <strong class="text-slate-900 font-semibold">autonomous edge agents</strong>.
+            </p>
+            <p class="text-sm sm:text-base text-slate-600">
+              <span data-i18n="about.p2">My engineering philosophy is rooted in </span><span class="text-blue-700 font-medium italic font-serif" data-i18n="about.p2Quote">"Useful beats impressive."</span> <span data-i18n="about.collabAvailable">I focus on type-sound architectures, defensive security boundaries, sub-second latency, and intuitive interfaces that make complex data actionable.</span>
+            </p>
+
+            <div class="pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="text-slate-400 uppercase">Education</span>
+                <div class="font-bold text-slate-900 mt-1">POLIBAN</div>
+                <div class="text-blue-700">GPA 3.83 / 4.00</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="text-slate-400 uppercase">English Level</span>
+                <div class="font-bold text-slate-900 mt-1">TOEIC 920</div>
+                <div class="text-emerald-700">Professional Score</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="text-slate-400 uppercase">Cyber Security</span>
+                <div class="font-bold text-slate-900 mt-1">BNSP Certified</div>
+                <div class="text-slate-600">Junior Competency</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3 Core Domains -->
+        <div class="lg:col-span-5 space-y-3.5">
+          
+          <div class="p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-1.5 hover:border-blue-400 transition-colors">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-blue-700 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+              <span data-i18n="about.domain1Title">Applied AI &amp; Edge Vision</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="about.domain1Desc">
+              YOLOv11 segmentation, ONNX INT8 model quantization, and in-browser tensor mathematics (Human.js) running with zero cloud image transmission.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-1.5 hover:border-emerald-400 transition-colors">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-emerald-700 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span data-i18n="about.domain2Title">Embedded IoT &amp; Hardware</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="about.domain2Desc">
+              Raspberry Pi Linux integration, camera pipeline calibration, V4L2 macro capture, and 3D CAD ergonomic chassis prototyping in Autodesk Fusion 360.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-white border border-slate-200/90 shadow-sm space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-xs font-mono font-bold text-amber-800 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+              <span data-i18n="about.domain3Title">Scalable Backends &amp; Spatial GIS</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="about.domain3Desc">
+              Next.js 15 App Router, Prisma ORM, MySQL Spatial WKT polygon processing, and serverless Cloudflare Workers with D1 persistent SQL memory.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SECTION: SELECTED WORK (INTERACTIVE WORKBENCH) -->
+    <section id="projects" class="space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-blue-700 font-bold mb-1" data-i18n="projects.badge">
+            02 / PRODUCTION CASE STUDIES
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-display tracking-tight" data-i18n="projects.title">
+            Proven architectures. Measurable outcomes.
+          </h2>
+        </div>
+        <div class="text-xs font-mono text-slate-500" data-i18n="projects.subtitle">
+          Select any project below to inspect specs, architecture &amp; live simulation
+        </div>
+      </div>
+
+      <!-- Dynamic Project Workbench Component Container -->
+      <div id="project-workbench-container">
+        <!-- Rendered by workbench.ts -->
+      </div>
+    </section>
+
+    <!-- SECTION: ACHIEVEMENTS & CERTIFICATIONS -->
+    <section id="achievements" class="space-y-6">
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-wider text-blue-700 font-bold mb-1" data-i18n="achievements.badge">
+            03 / CERTIFICATIONS &amp; CREDENTIALS
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-display tracking-tight" data-i18n="achievements.title">
+            Verified Competency Milestones
+          </h2>
+        </div>
+        <div class="text-xs font-mono text-slate-500" data-i18n="achievements.subtitle">
+          State-certified cybersecurity, AI competency &amp; international benchmarks
+        </div>
+      </div>
+
+      <!-- Achievements Grid Container -->
+      <div id="achievements-container">
+        <!-- Rendered by achievements-view.ts -->
+      </div>
+    </section>
+
+    <!-- SECTION: CAPABILITIES -->
+    <section id="capabilities" class="space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <div class="text-xs font-mono uppercase tracking-wider text-blue-700 font-bold mb-1" data-i18n="capabilities.badge">
+          04 / COMPETENCY MATRIX
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-display tracking-tight" data-i18n="capabilities.title">
+          Across the stack, without losing the plot.
+        </h2>
+      </div>
+
+      <!-- Capabilities Grid Container -->
+      <div id="capabilities-container">
+        <!-- Rendered by capabilities-view.ts -->
+      </div>
+    </section>
+
+    <!-- SECTION: TRAJECTORY & EXPERIENCE -->
+    <section id="trajectory" class="space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <div class="text-xs font-mono uppercase tracking-wider text-blue-700 font-bold mb-1" data-i18n="trajectory.badge">
+          05 / PROFESSIONAL SEQUENCE
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 font-display tracking-tight" data-i18n="trajectory.title">
+          Engineering Trajectory
+        </h2>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm max-w-4xl">
+        <div id="timeline-container">
+          <!-- Populated by main.ts -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: CONTACT & CONNECT -->
+    <section id="contact" class="pb-16">
+      <div class="p-8 sm:p-14 rounded-3xl bg-white border border-slate-200/90 shadow-lg text-center space-y-6 relative overflow-hidden">
+        
+        <div class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-mono text-xs font-semibold" data-i18n="contact.pill">
+          LET'S BUILD SOMETHING EXTRAORDINARY
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-black text-slate-900 font-sans tracking-tight max-w-2xl mx-auto leading-tight" data-i18n="contact.heading">
+          Ready to turn ambitious ideas into production-ready software?
+        </h2>
+
+        <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto font-normal leading-relaxed" data-i18n="contact.desc">
+          Open to full-time engineering roles, high-impact freelance initiatives, and applied research collaborations across AI, IoT, and backend systems.
+        </p>
+
+        <!-- Direct Email Pill with 1-Click Copy -->
+        <div class="max-w-md mx-auto p-2 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between gap-3 shadow-inner">
+          <div class="flex items-center gap-2.5 pl-3">
+            <svg class="w-4 h-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span class="font-mono text-xs font-semibold text-slate-800">riyadiilmi@gmail.com</span>
+          </div>
+          <button 
+            id="copy-email-btn" 
+            class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-200 text-slate-900 border border-slate-200 font-mono text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span data-i18n="contact.copyEmail">Copy</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-4">
+          <button class="open-resume-trigger px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-bold transition-all shadow-md shadow-blue-600/10 flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span data-i18n="contact.viewResume">View CV &amp; Resume</span>
+          </button>
+
+          <a href="https://www.linkedin.com/in/riyadi-ilmi/" target="_blank" rel="noreferrer" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-mono text-xs font-bold transition-all flex items-center gap-2">
+            <span data-i18n="contact.connectLinkedIn">Connect on LinkedIn</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+
+          <a href="https://github.com/ilmiriyadi" target="_blank" rel="noreferrer" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-xs font-semibold transition-colors flex items-center gap-2">
+            <span>GitHub @ilmiriyadi</span>
+          </a>
+
+          <a href="https://instagram.com/ilmi_riyadi" target="_blank" rel="noreferrer" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-mono text-xs font-semibold transition-colors flex items-center gap-2">
+            <span>Instagram @ilmi_riyadi</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="border-t border-slate-200 bg-white py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">M. Riyadi Ilmi</span>
+        <span>•</span>
+        <span>2026 © Edition</span>
+        <span>•</span>
+        <span class="text-slate-400" data-i18n="footer.tagline">Useful beats impressive.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#top" class="hover:text-blue-700 transition-colors" data-i18n="footer.backToTop">Back to top ↑</a>
+        <a href="assets/M_Riyadi_Ilmi_CV.pdf" target="_blank" class="hover:text-blue-700 transition-colors font-semibold" data-i18n="footer.downloadPdf">Download CV (PDF)</a>
+        <a href="https://github.com/ilmiriyadi" target="_blank" class="hover:text-blue-700 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/riyadi-ilmi/" target="_blank" class="hover:text-blue-700 transition-colors">LinkedIn</a>
+        <a href="https://instagram.com/ilmi_riyadi" target="_blank" class="hover:text-blue-700 transition-colors">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Standalone Bundled JS Application -->
+  <script src="dist/bundle.js" defer></script>
+</body>
+</html>

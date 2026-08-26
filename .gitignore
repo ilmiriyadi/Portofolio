@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+npm-cache/
+.pnpm-store/
+.npm/
+
+# Build artifacts and temp outputs
+dist-ts/
+.tmp/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# Skills / Local dev scripts
+.skills/
+
+# Keep dist/ for deployment (since GitHub Pages or static host serves dist/bundle.js)
