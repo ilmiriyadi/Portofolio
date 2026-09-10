@@ -7173,7 +7173,7 @@
 	            id: 'Skor Resmi Internasional TOEIC: 920'
 	        },
 	        issuer: 'ETS (Educational Testing Service)',
-	        date: '2024',
+	        date: '2026',
 	        badge: {
 	            en: 'International Standard',
 	            id: 'Standar Internasional'
@@ -7205,6 +7205,26 @@
 	        },
 	        scoreOrId: 'Certified Participant',
 	        iconKind: 'cloud'
+	    },
+	    {
+	        id: 'backend-recognition',
+	        title: {
+	            en: 'Backend Programmer Recognition',
+	            id: 'Penghargaan Backend Programmer'
+	        },
+	        issuer: 'Project-Based Learning Program',
+	        date: '2025',
+	        badge: {
+	            en: 'Program Recognition',
+	            id: 'Penghargaan Program'
+	        },
+	        badgeColor: 'bg-violet-50 text-violet-700 border-violet-200',
+	        summary: {
+	            en: 'Recognized for backend engineering contributions: REST API design, relational database modeling, and spatial data pipelines.',
+	            id: 'Diapresiasi atas kontribusi rekayasa backend: desain REST API, pemodelan database relasional, dan pipeline data spasial.'
+	        },
+	        scoreOrId: 'Program Recognition',
+	        iconKind: 'backend'
 	    }
 	];
 	const PROJECTS = [
@@ -7221,7 +7241,7 @@
 	        },
 	        summary: {
 	            en: 'A unified legislative correspondence archive replacing manual paper routing with secure disposition tracking, digital registries, and immutable audit trails.',
-	            id: 'Arsip korespondensi legislatif terpadu menggantikan disposisi kertas manual dengan pelacakan berkas real-time, buku tamu digital, dan jejak audit audit-trail ketat.'
+	            id: 'Arsip korespondensi legislatif terpadu menggantikan disposisi kertas manual dengan pelacakan berkas real-time, buku tamu digital, dan jejak audit yang ketat.'
 	        },
 	        role: {
 	            en: 'Full-Stack Developer Intern',
@@ -7399,8 +7419,8 @@
 	                step: '03',
 	                title: { en: 'Neural Classification', id: 'Klasifikasi Neural' },
 	                detail: {
-	                    en: 'Quantized INT8 CNN calculates deficiency probabilities across N, P, and K spectra.',
-	                    id: 'Model CNN INT8 teroptimasi menghitung probabilitas kekurangan unsur Nitrogen, Fosfor, dan Kalium.'
+	                    en: 'MobileNetV2 CNN calculates deficiency probabilities across N, P, and K spectra.',
+	                    id: 'Model CNN MobileNetV2 menghitung probabilitas kekurangan unsur Nitrogen, Fosfor, dan Kalium.'
 	                }
 	            },
 	            {
@@ -7467,7 +7487,7 @@
 	            en: 'Feb 2025 – Jul 2025',
 	            id: 'Feb 2025 – Jul 2025'
 	        },
-	        stack: ['Laravel 11', 'PHP 8.3', 'MySQL Spatial', 'Leaflet.js', 'GeoJSON', 'REST API'],
+	        stack: ['Laravel 12', 'PHP 8.3', 'MySQL Spatial', 'Leaflet.js', 'GeoJSON', 'REST API'],
 	        metrics: [
 	            {
 	                value: 'Bulk CSV',
@@ -7913,8 +7933,8 @@
 	        },
 	        org: 'Politeknik Negeri Banjarmasin',
 	        highlight: {
-	            en: 'Final-year student • GPA 3.83 / 4.00 • TOEIC Official 920 (Professional English Proficiency).',
-	            id: 'Mahasiswa tingkat akhir • IPK 3.83 / 4.00 • Skor Resmi TOEIC 920 (Kemahiran Bahasa Inggris Profesional).'
+	            en: 'Information Technology graduate • GPA 3.87 / 4.00 • TOEIC Official 920 (Professional English Proficiency).',
+	            id: 'Lulusan Teknik Informatika • IPK 3.87 / 4.00 • Skor Resmi TOEIC 920 (Kemahiran Bahasa Inggris Profesional).'
 	        }
 	    }
 	];
@@ -7985,7 +8005,7 @@
 	            heading: 'Ready to turn ambitious ideas into production-ready software?',
 	            desc: 'Open to full-time engineering roles, high-impact freelance initiatives, and applied research collaborations across AI, IoT, and backend systems.',
 	            copyEmail: 'Copy',
-	            emailCopied: 'Email copied: riyadiilmi@gmail.com',
+	            emailCopied: 'Email copied: ilmiriyadi0@gmail.com',
 	            viewResume: 'View CV & Resume',
 	            connectLinkedIn: 'Connect on LinkedIn'
 	        },
@@ -8077,7 +8097,7 @@
 	            heading: 'Siap mengubah ide ambisius menjadi perangkat lunak siap produksi?',
 	            desc: 'Terbuka untuk posisi rekayasa penuh waktu, inisiatif freelance berdampak tinggi, dan kolaborasi riset terapan di bidang AI, IoT, serta sistem backend.',
 	            copyEmail: 'Salin',
-	            emailCopied: 'Email tersalin: riyadiilmi@gmail.com',
+	            emailCopied: 'Email tersalin: ilmiriyadi0@gmail.com',
 	            viewResume: 'Lihat CV & Resume',
 	            connectLinkedIn: 'Terhubung di LinkedIn'
 	        },
@@ -8113,6 +8133,7 @@
 	        if (saved === 'en' || saved === 'id') {
 	            this.currentLang = saved;
 	        }
+	        document.documentElement.lang = this.currentLang;
 	    }
 	    getLang() {
 	        return this.currentLang;
@@ -8205,7 +8226,7 @@
         <div class="lg:col-span-4 space-y-2">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold px-2 mb-2 flex items-center justify-between">
             <span>${lang === 'id' ? 'Karya Pilihan' : 'Selected Projects'}</span>
-            <span class="text-slate-400">5 ${lang === 'id' ? 'Studi Kasus' : 'Case Studies'}</span>
+            <span class="text-slate-400">${PROJECTS.length} ${lang === 'id' ? 'Studi Kasus' : 'Case Studies'}</span>
           </div>
 
           <div class="space-y-1.5" role="tablist">
@@ -8549,7 +8570,7 @@
 
             <div class="pt-4 border-t border-slate-100 text-[11px] font-mono text-slate-500 flex items-center justify-between">
               <span>${lang === 'id' ? 'Terverifikasi di Produksi' : 'Verified in Production'}</span>
-              <span class="text-emerald-700 font-medium">● 100% Sound</span>
+              <span class="text-emerald-700 font-medium">● Type-Safe</span>
             </div>
           </div>
         `).join('')}
@@ -8711,7 +8732,7 @@
         <!-- Footer Strip -->
         <div class="px-5 py-2.5 sm:px-6 sm:py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono text-slate-500 shrink-0">
           <div class="flex items-center gap-2">
-            <span>Contact: riyadiilmi@gmail.com</span>
+            <span>Contact: ilmiriyadi0@gmail.com</span>
           </div>
           <div class="flex items-center gap-3">
             <a 
@@ -8844,8 +8865,8 @@
         </h2>
         <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
           ${lang === 'id'
-            ? 'Mahasiswa tingkat akhir Teknik Informatika dengan pengalaman membangun sistem web skala produksi, perkakas geospasial, dan prototipe AI terapan pada hardware. Merancang platform arsip digital untuk staf kedewanan dan mengembangkan sistem diagnostik defisiensi unsur hara daun padi berbasis Computer Vision, Raspberry Pi, dan sasis 3D cetak khusus. Tertarik menciptakan produk rekayasa yang praktis dan berorientasi pengguna melalui kolaborasi teknologi.'
-            : 'Final-year Information Technology student with experience developing production web systems, geospatial tools, and applied AI hardware prototypes. Built a digital archive platform used by administrative staff and developed a rice leaf nutrient deficiency detection system combining computer vision, Raspberry Pi, and custom 3D-modeled hardware. Interested in creating practical, human-centered products through software, design, and collaborative problem-solving.'}
+            ? 'Lulusan Teknik Informatika dengan pengalaman membangun sistem web skala produksi, perkakas geospasial, dan prototipe AI terapan pada hardware. Merancang platform arsip digital untuk staf kedewanan dan mengembangkan sistem diagnostik defisiensi unsur hara daun padi berbasis Computer Vision, Raspberry Pi, dan sasis 3D cetak khusus. Tertarik menciptakan produk rekayasa yang praktis dan berorientasi pengguna melalui kolaborasi teknologi.'
+            : 'Information Technology graduate with experience developing production web systems, geospatial tools, and applied AI hardware prototypes. Built a digital archive platform used by administrative staff and developed a rice leaf nutrient deficiency detection system combining computer vision, Raspberry Pi, and custom 3D-modeled hardware. Interested in creating practical, human-centered products through software, design, and collaborative problem-solving.'}
         </p>
       </div>
 
@@ -8858,7 +8879,7 @@
           <div>
             <div class="text-xs sm:text-sm font-bold text-slate-900">POLITEKNIK NEGERI BANJARMASIN</div>
             <div class="text-xs font-mono text-slate-600">
-              ${lang === 'id' ? 'Diploma III Teknik Informatika' : 'Associate Degree in Information Technology'} | <span class="font-semibold text-slate-900">IPK / GPA: 3.83 / 4.00</span>
+              ${lang === 'id' ? 'Diploma III Teknik Informatika' : 'Associate Degree in Information Technology'} | <span class="font-semibold text-slate-900">IPK / GPA: 3.87 / 4.00</span>
             </div>
           </div>
           <div class="text-[11px] font-mono text-slate-500 sm:text-right">
@@ -8983,7 +9004,7 @@
           </div>
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="font-bold text-slate-900">TOEIC Official Score: 920</div>
-            <div class="text-[11px] font-mono text-slate-600">ETS — Professional Working English (2024)</div>
+            <div class="text-[11px] font-mono text-slate-600">ETS — Professional Working English (2026)</div>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="font-bold text-slate-900">${lang === 'id' ? 'Penghargaan Backend Programmer' : 'Backend Programmer Recognition'}</div>
@@ -9004,7 +9025,7 @@
           </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
             <span class="font-bold text-slate-900 font-mono w-44 shrink-0">${lang === 'id' ? 'Data & Infrastruktur:' : 'Data & Infrastructure:'}</span>
-            <span class="text-slate-700">PostgreSQL, Prisma ORM, Linux, Vercel, Neon DB, Supabase, Git</span>
+            <span class="text-slate-700">PostgreSQL, Prisma ORM, Linux, Vercel, Neon, Git</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
             <span class="font-bold text-slate-900 font-mono w-44 shrink-0">AI &amp; Computer Vision:</span>
@@ -9146,7 +9167,7 @@
 	        return;
 	    btn.addEventListener('click', () => {
 	        const t = i18n.t();
-	        navigator.clipboard.writeText('riyadiilmi@gmail.com').then(() => {
+	        navigator.clipboard.writeText('ilmiriyadi0@gmail.com').then(() => {
 	            showToast(t.contact.emailCopied);
 	        });
 	    });
@@ -9155,6 +9176,8 @@
 	    const preloader = document.getElementById('preloader');
 	    if (!preloader)
 	        return;
+	    // Signal to the inline fallback script that the app booted successfully.
+	    window.__riBooted = true;
 	    setTimeout(() => {
 	        preloader.style.opacity = '0';
 	        setTimeout(() => {

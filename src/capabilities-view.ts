@@ -31,7 +31,7 @@ export function initCapabilitiesGrid(container: HTMLElement) {
 
             <div class="pt-4 border-t border-slate-100 text-[11px] font-mono text-slate-500 flex items-center justify-between">
               <span>${lang === 'id' ? 'Terverifikasi di Produksi' : 'Verified in Production'}</span>
-              <span class="text-emerald-700 font-medium">● 100% Sound</span>
+              <span class="text-emerald-700 font-medium">● Type-Safe</span>
             </div>
           </div>
         `).join('')}

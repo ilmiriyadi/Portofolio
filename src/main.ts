@@ -88,7 +88,7 @@ function setupEmailCopy() {
 
   btn.addEventListener('click', () => {
     const t = i18n.t();
-    navigator.clipboard.writeText('riyadiilmi@gmail.com').then(() => {
+    navigator.clipboard.writeText('ilmiriyadi0@gmail.com').then(() => {
       showToast(t.contact.emailCopied);
     });
   });
@@ -97,6 +97,9 @@ function setupEmailCopy() {
 function handlePreloader() {
   const preloader = document.getElementById('preloader');
   if (!preloader) return;
+
+  // Signal to the inline fallback script that the app booted successfully.
+  (window as unknown as { __riBooted?: boolean }).__riBooted = true;
 
   setTimeout(() => {
     preloader.style.opacity = '0';

@@ -159,7 +159,7 @@ export const DICTIONARY: Record<Lang, Translations> = {
       heading: 'Ready to turn ambitious ideas into production-ready software?',
       desc: 'Open to full-time engineering roles, high-impact freelance initiatives, and applied research collaborations across AI, IoT, and backend systems.',
       copyEmail: 'Copy',
-      emailCopied: 'Email copied: riyadiilmi@gmail.com',
+      emailCopied: 'Email copied: ilmiriyadi0@gmail.com',
       viewResume: 'View CV & Resume',
       connectLinkedIn: 'Connect on LinkedIn'
     },
@@ -251,7 +251,7 @@ export const DICTIONARY: Record<Lang, Translations> = {
       heading: 'Siap mengubah ide ambisius menjadi perangkat lunak siap produksi?',
       desc: 'Terbuka untuk posisi rekayasa penuh waktu, inisiatif freelance berdampak tinggi, dan kolaborasi riset terapan di bidang AI, IoT, serta sistem backend.',
       copyEmail: 'Salin',
-      emailCopied: 'Email tersalin: riyadiilmi@gmail.com',
+      emailCopied: 'Email tersalin: ilmiriyadi0@gmail.com',
       viewResume: 'Lihat CV & Resume',
       connectLinkedIn: 'Terhubung di LinkedIn'
     },
@@ -289,6 +289,7 @@ class I18nManager {
     if (saved === 'en' || saved === 'id') {
       this.currentLang = saved;
     }
+    document.documentElement.lang = this.currentLang;
   }
 
   public getLang(): Lang {

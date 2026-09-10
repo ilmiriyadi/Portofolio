@@ -80,7 +80,7 @@ export const ACHIEVEMENTS: Achievement[] = [
       id: 'Skor Resmi Internasional TOEIC: 920'
     },
     issuer: 'ETS (Educational Testing Service)',
-    date: '2024',
+    date: '2026',
     badge: {
       en: 'International Standard',
       id: 'Standar Internasional'
@@ -112,6 +112,26 @@ export const ACHIEVEMENTS: Achievement[] = [
     },
     scoreOrId: 'Certified Participant',
     iconKind: 'cloud'
+  },
+  {
+    id: 'backend-recognition',
+    title: {
+      en: 'Backend Programmer Recognition',
+      id: 'Penghargaan Backend Programmer'
+    },
+    issuer: 'Project-Based Learning Program',
+    date: '2025',
+    badge: {
+      en: 'Program Recognition',
+      id: 'Penghargaan Program'
+    },
+    badgeColor: 'bg-violet-50 text-violet-700 border-violet-200',
+    summary: {
+      en: 'Recognized for backend engineering contributions: REST API design, relational database modeling, and spatial data pipelines.',
+      id: 'Diapresiasi atas kontribusi rekayasa backend: desain REST API, pemodelan database relasional, dan pipeline data spasial.'
+    },
+    scoreOrId: 'Program Recognition',
+    iconKind: 'backend'
   }
 ];
 
@@ -129,7 +149,7 @@ export const PROJECTS: Project[] = [
     },
     summary: {
       en: 'A unified legislative correspondence archive replacing manual paper routing with secure disposition tracking, digital registries, and immutable audit trails.',
-      id: 'Arsip korespondensi legislatif terpadu menggantikan disposisi kertas manual dengan pelacakan berkas real-time, buku tamu digital, dan jejak audit audit-trail ketat.'
+      id: 'Arsip korespondensi legislatif terpadu menggantikan disposisi kertas manual dengan pelacakan berkas real-time, buku tamu digital, dan jejak audit yang ketat.'
     },
     role: {
       en: 'Full-Stack Developer Intern',
@@ -307,8 +327,8 @@ export const PROJECTS: Project[] = [
         step: '03',
         title: { en: 'Neural Classification', id: 'Klasifikasi Neural' },
         detail: {
-          en: 'Quantized INT8 CNN calculates deficiency probabilities across N, P, and K spectra.',
-          id: 'Model CNN INT8 teroptimasi menghitung probabilitas kekurangan unsur Nitrogen, Fosfor, dan Kalium.'
+          en: 'MobileNetV2 CNN calculates deficiency probabilities across N, P, and K spectra.',
+          id: 'Model CNN MobileNetV2 menghitung probabilitas kekurangan unsur Nitrogen, Fosfor, dan Kalium.'
         }
       },
       {
@@ -375,7 +395,7 @@ export const PROJECTS: Project[] = [
       en: 'Feb 2025 – Jul 2025',
       id: 'Feb 2025 – Jul 2025'
     },
-    stack: ['Laravel 11', 'PHP 8.3', 'MySQL Spatial', 'Leaflet.js', 'GeoJSON', 'REST API'],
+    stack: ['Laravel 12', 'PHP 8.3', 'MySQL Spatial', 'Leaflet.js', 'GeoJSON', 'REST API'],
     metrics: [
       {
         value: 'Bulk CSV',
@@ -823,8 +843,8 @@ export const TIMELINE = [
     },
     org: 'Politeknik Negeri Banjarmasin',
     highlight: {
-      en: 'Final-year student • GPA 3.83 / 4.00 • TOEIC Official 920 (Professional English Proficiency).',
-      id: 'Mahasiswa tingkat akhir • IPK 3.83 / 4.00 • Skor Resmi TOEIC 920 (Kemahiran Bahasa Inggris Profesional).'
+      en: 'Information Technology graduate • GPA 3.87 / 4.00 • TOEIC Official 920 (Professional English Proficiency).',
+      id: 'Lulusan Teknik Informatika • IPK 3.87 / 4.00 • Skor Resmi TOEIC 920 (Kemahiran Bahasa Inggris Profesional).'
     }
   }
 ];

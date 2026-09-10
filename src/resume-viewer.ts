@@ -114,7 +114,7 @@ export class ResumeViewer {
         <!-- Footer Strip -->
         <div class="px-5 py-2.5 sm:px-6 sm:py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono text-slate-500 shrink-0">
           <div class="flex items-center gap-2">
-            <span>Contact: riyadiilmi@gmail.com</span>
+            <span>Contact: ilmiriyadi0@gmail.com</span>
           </div>
           <div class="flex items-center gap-3">
             <a 
@@ -255,8 +255,8 @@ export class ResumeViewer {
         <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
           ${
             lang === 'id'
-              ? 'Mahasiswa tingkat akhir Teknik Informatika dengan pengalaman membangun sistem web skala produksi, perkakas geospasial, dan prototipe AI terapan pada hardware. Merancang platform arsip digital untuk staf kedewanan dan mengembangkan sistem diagnostik defisiensi unsur hara daun padi berbasis Computer Vision, Raspberry Pi, dan sasis 3D cetak khusus. Tertarik menciptakan produk rekayasa yang praktis dan berorientasi pengguna melalui kolaborasi teknologi.'
-              : 'Final-year Information Technology student with experience developing production web systems, geospatial tools, and applied AI hardware prototypes. Built a digital archive platform used by administrative staff and developed a rice leaf nutrient deficiency detection system combining computer vision, Raspberry Pi, and custom 3D-modeled hardware. Interested in creating practical, human-centered products through software, design, and collaborative problem-solving.'
+              ? 'Lulusan Teknik Informatika dengan pengalaman membangun sistem web skala produksi, perkakas geospasial, dan prototipe AI terapan pada hardware. Merancang platform arsip digital untuk staf kedewanan dan mengembangkan sistem diagnostik defisiensi unsur hara daun padi berbasis Computer Vision, Raspberry Pi, dan sasis 3D cetak khusus. Tertarik menciptakan produk rekayasa yang praktis dan berorientasi pengguna melalui kolaborasi teknologi.'
+              : 'Information Technology graduate with experience developing production web systems, geospatial tools, and applied AI hardware prototypes. Built a digital archive platform used by administrative staff and developed a rice leaf nutrient deficiency detection system combining computer vision, Raspberry Pi, and custom 3D-modeled hardware. Interested in creating practical, human-centered products through software, design, and collaborative problem-solving.'
           }
         </p>
       </div>
@@ -270,7 +270,7 @@ export class ResumeViewer {
           <div>
             <div class="text-xs sm:text-sm font-bold text-slate-900">POLITEKNIK NEGERI BANJARMASIN</div>
             <div class="text-xs font-mono text-slate-600">
-              ${lang === 'id' ? 'Diploma III Teknik Informatika' : 'Associate Degree in Information Technology'} | <span class="font-semibold text-slate-900">IPK / GPA: 3.83 / 4.00</span>
+              ${lang === 'id' ? 'Diploma III Teknik Informatika' : 'Associate Degree in Information Technology'} | <span class="font-semibold text-slate-900">IPK / GPA: 3.87 / 4.00</span>
             </div>
           </div>
           <div class="text-[11px] font-mono text-slate-500 sm:text-right">
@@ -395,7 +395,7 @@ export class ResumeViewer {
           </div>
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="font-bold text-slate-900">TOEIC Official Score: 920</div>
-            <div class="text-[11px] font-mono text-slate-600">ETS — Professional Working English (2024)</div>
+            <div class="text-[11px] font-mono text-slate-600">ETS — Professional Working English (2026)</div>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="font-bold text-slate-900">${lang === 'id' ? 'Penghargaan Backend Programmer' : 'Backend Programmer Recognition'}</div>
@@ -416,7 +416,7 @@ export class ResumeViewer {
           </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
             <span class="font-bold text-slate-900 font-mono w-44 shrink-0">${lang === 'id' ? 'Data & Infrastruktur:' : 'Data & Infrastructure:'}</span>
-            <span class="text-slate-700">PostgreSQL, Prisma ORM, Linux, Vercel, Neon DB, Supabase, Git</span>
+            <span class="text-slate-700">PostgreSQL, Prisma ORM, Linux, Vercel, Neon, Git</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
             <span class="font-bold text-slate-900 font-mono w-44 shrink-0">AI &amp; Computer Vision:</span>

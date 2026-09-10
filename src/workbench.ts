@@ -41,7 +41,7 @@ export class ProjectWorkbench {
         <div class="lg:col-span-4 space-y-2">
           <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold px-2 mb-2 flex items-center justify-between">
             <span>${lang === 'id' ? 'Karya Pilihan' : 'Selected Projects'}</span>
-            <span class="text-slate-400">5 ${lang === 'id' ? 'Studi Kasus' : 'Case Studies'}</span>
+            <span class="text-slate-400">${PROJECTS.length} ${lang === 'id' ? 'Studi Kasus' : 'Case Studies'}</span>
           </div>
 
           <div class="space-y-1.5" role="tablist">
